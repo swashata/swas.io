@@ -4,3 +4,8 @@
 
 [build.environment]
   NODE_VERSION = "22.12.0"
+
+[[headers]]
+  for = "/diary/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

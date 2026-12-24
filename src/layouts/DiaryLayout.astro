@@ -1,0 +1,105 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import DiaryBee from '@/components/content/DiaryBee.astro';
+
+const chapters = [
+  { href: '/diary/', name: 'Bits of Poetry', years: '2008 — 2011' },
+  { href: '/diary/thoughts/', name: 'Random Thoughts', years: '2012 — 2014' },
+  { href: '/diary/history/', name: 'A little bit of history', years: '2010 — 2014' },
+];
+interface Props {
+  chapter: 1 | 2 | 3;
+  description: string;
+}
+const { chapter, description } = Astro.props;
+const current = chapters[chapter - 1];
+const next = chapters[chapter];
+const previous = chapters[chapter - 2];
+---
+
+<BaseLayout title={current.name} description={description} noindex>
+  <div class="diary site-container max-w-2xl pt-10 sm:pt-16">
+    <header>
+      <div class="flex items-center justify-between gap-3 text-accent">
+        <span class="label">{current.years}</span>
+        <a
+          href={chapter === 3 ? '/diary/#soul-mate' : '/diary/history/#bee'}
+          aria-label={chapter === 3
+            ? 'Look at that bee — Soul Mate'
+            : 'A message from Bee'}
+        >
+          <DiaryBee />
+        </a>
+      </div>
+      <h1 class="mt-2 text-6xl leading-none text-balance sm:text-8xl">
+        <slot name="title" />
+      </h1>
+      <details class="label mt-6 text-accent">
+        <summary class="cursor-pointer py-2"
+          >Chapter {chapter} of {chapters.length}</summary
+        >
+        <nav aria-label="Diary chapters">
+          {
+            chapters.map(({ href, name }, i) => (
+              <a
+                class="block py-2 text-foreground hover:underline aria-[current]:font-bold"
+                href={href}
+                aria-current={chapter === i + 1 ? 'page' : undefined}
+              >
+                {i + 1}. {name}
+              </a>
+            ))
+          }
+        </nav>
+      </details>
+    </header>
+    <slot />
+    <nav
+      class="label rule flex flex-wrap justify-between gap-4 py-7 text-accent"
+      aria-label="Turn the page"
+    >
+      {
+        previous && (
+          <a class="hover:underline" href={previous.href}>
+            ← {previous.name}
+          </a>
+        )
+      }
+      {
+        next && (
+          <a class="ml-auto hover:underline" href={next.href}>
+            {next.name} →
+          </a>
+        )
+      }
+    </nav>
+    <footer class="rule flex flex-wrap items-baseline justify-between gap-4 pt-8">
+      <p class="text-3xl italic">— Swashata</p>
+      <a href="/about/" class="label text-accent hover:underline">Back to the present →</a
+      >
+    </footer>
+  </div>
+</BaseLayout>
+
+<style>
+  .diary {
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+
+  .diary :global(.label) {
+    font: 0.8125rem/1.7 var(--font-mono);
+  }
+
+  .diary :global(#contents) {
+    scroll-margin-top: 2rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html) {
+      scroll-behavior: auto;
+    }
+  }
+</style>

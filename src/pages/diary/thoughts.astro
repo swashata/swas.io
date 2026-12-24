@@ -1,0 +1,73 @@
+---
+import DiaryContents from '@/components/content/DiaryContents.astro';
+import thoughts from '@/content/diary/thoughts.json';
+import DiaryLayout from '@/layouts/DiaryLayout.astro';
+import { slugify } from '@/lib/content';
+
+const entries = thoughts.map((post, index) => ({
+  ...post,
+  id: slugify(post.title),
+  number: String(index + 1).padStart(2, '0'),
+}));
+---
+
+<DiaryLayout
+  chapter={2}
+  description="Eight short reflections and letters from swashata.com, 2012–2014."
+>
+  <Fragment slot="title">Random <em>Thoughts</em></Fragment>
+  <p class="mt-10">
+    Apparently I had a WordPress category called “Random thoughts”. One post is a single
+    line. In another I spent nine paragraphs trying to figure out why I was writing it in
+    the first place. 😅
+  </p>
+  <DiaryContents label="Random thoughts" entries={entries} />
+  {
+    entries.map(({ id, number, title, date, quote, image, paragraphs }) => (
+      <article id={id} aria-labelledby={`${id}-title`} class="rule py-12 sm:py-16">
+        <header class="mb-8">
+          <div class="label flex justify-between gap-4 text-accent">
+            <>
+              <span>{number}</span>
+              <span>{date}</span>
+            </>
+          </div>
+          <h2 id={`${id}-title`} class="mt-5 text-4xl text-balance sm:text-5xl">
+            {title}
+          </h2>
+        </header>
+        {image && (
+          <figure class="mx-auto my-9 max-w-sm">
+            <img
+              class="mx-auto"
+              src={`/diary/images/${image.file}`}
+              alt={image.alt}
+              width={image.width}
+              height={image.height}
+              loading="lazy"
+            />
+            {image.caption && (
+              <figcaption class="label mt-3 text-center text-muted">
+                {image.caption}
+              </figcaption>
+            )}
+          </figure>
+        )}
+        {quote && (
+          <blockquote class="mb-6 whitespace-pre-line text-accent italic">
+            {quote}
+          </blockquote>
+        )}
+        {paragraphs.map((paragraph) => (
+          <p class="mt-6">{paragraph}</p>
+        ))}
+        <a
+          class="label mt-8 inline-block py-2 text-accent hover:underline"
+          href="#contents"
+        >
+          ↑ Contents
+        </a>
+      </article>
+    ))
+  }
+</DiaryLayout>

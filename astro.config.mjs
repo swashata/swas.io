@@ -12,7 +12,7 @@ export default defineConfig({
     mdx(),
     react(),
     sitemap({
-      filter: (url) => !/^\/diary\/?$/.test(new URL(url).pathname),
+      filter: (url) => !/^\/diary(?:\/|$)/.test(new URL(url).pathname),
     }),
   ],
   markdown: {

@@ -1,0 +1,24 @@
+---
+interface Props {
+  label: string;
+  entries: { id: string; title: string; number: string; guest?: string }[];
+}
+const { label, entries } = Astro.props;
+---
+
+<nav id="contents" aria-label={label} class="mt-12 mb-20">
+  <ol>
+    {
+      entries.map(({ id, number, title, guest }) => (
+        <li class="rule">
+          <a href={`#${id}`} class="flex items-baseline gap-4 py-3">
+            <span class="label text-muted">{number}</span>
+            <span>
+              {title} {guest && <em class="text-muted">by {guest}</em>}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>

@@ -1,0 +1,109 @@
+[
+  {
+    "title": "Hello world!",
+    "href": "#hello-world",
+    "comments": [
+      {
+        "author": "M.S Kalsi",
+        "date": "26 February 2011",
+        "body": "Hi, Swashata,\nThis in ref. to Z Cron 4.7 Build 06, Free version.\nI am using window 7 Ultimate, for last few days I am facing a problem that when I schedule a task of Sleep mode , my system goes sleep at schedule time but it not wake up on schedule time.\nI’ve check my power option all the setting is enable – that no password on wake up & allow wake timer is activated but despite of all , my system is not wake up at schedule time.\nKindly help me to get rid of this.\nThanks."
+      },
+      {
+        "author": "swashata",
+        "date": "7 March 2011",
+        "body": "Hey, this is my personal blog…\nI really do not expect any techie questions here. But you can mail me of course through\nhttp://www.intechgrity.com/contct-us/"
+      }
+    ]
+  },
+  {
+    "title": "The three words",
+    "href": "/diary/#the-three-words",
+    "comments": [
+      {
+        "author": "Abhishek Ray",
+        "date": "21 February 2011",
+        "body": "abstract thoughts explained in a very lucid way……. really good……. keep it up….. can be made a bit concise,,,,,"
+      }
+    ]
+  },
+  {
+    "title": "Exploring the emptiness",
+    "href": "/diary/#exploring-the-emptiness",
+    "comments": [
+      {
+        "author": "Abhishek Ray",
+        "date": "12 March 2011",
+        "body": "jst kono kotha hobe na………. tobe vai 2nd para.."
+      },
+      {
+        "author": "Abhishek Ray",
+        "date": "12 March 2011",
+        "body": "ektu rhyme bara"
+      },
+      {
+        "author": "SK",
+        "date": "9 June 2011",
+        "body": "Khub valo re, Aaj bujhte parchhi kaal tui amake exact ki bojhate chaichhili."
+      }
+    ]
+  },
+  {
+    "title": "Intellections",
+    "href": "/diary/#intellections",
+    "comments": [
+      {
+        "author": "Abhishek Ray",
+        "date": "15 June 2011",
+        "body": "wah wah,,,,,,,,,, ebhabeo jhere deoa jai,,,,,,,,,, pagol hoechhe……."
+      }
+    ]
+  },
+  {
+    "title": "Love",
+    "href": "/diary/#love",
+    "comments": [
+      {
+        "author": "Saravanakumar.A",
+        "date": "13 December 2011",
+        "body": "I m impressed! Am i in\nLOVE\n?"
+      },
+      {
+        "author": "swashata",
+        "date": "13 December 2011",
+        "body": "Are you sure you don’t know the answer?"
+      },
+      {
+        "author": "siddesh",
+        "date": "29 June 2012",
+        "body": "dude ur jqury plugin url not working can u check it."
+      }
+    ]
+  },
+  {
+    "title": "Love – Best or Worst?",
+    "href": "/diary/thoughts/#love-best-or-worst",
+    "comments": [
+      {
+        "author": "Bee",
+        "date": "26 August 2012",
+        "body": "What a nice blog you have! May I link to it from mine? You share very nice and profound thoughts. Thank you."
+      },
+      {
+        "author": "swashata",
+        "date": "31 August 2012",
+        "body": "Sure"
+      }
+    ]
+  },
+  {
+    "title": "You will never understand",
+    "href": "/diary/thoughts/#you-will-never-understand",
+    "comments": [
+      {
+        "author": "pyrotechnicpixie",
+        "date": "1 May 2014",
+        "body": "Whomever this is meant for, you should probably let the person know the reason. Maybe that person also feels the same way about many issues, that you wont ever understand."
+      }
+    ]
+  }
+]
