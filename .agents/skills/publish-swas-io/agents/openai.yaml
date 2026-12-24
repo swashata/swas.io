@@ -1,0 +1,4 @@
+interface:
+  display_name: "Publish to swas.io"
+  short_description: "Prepare, review, or publish an MDX post on swas.io"
+  default_prompt: "Use $publish-swas-io to prepare this article for review without pushing it."

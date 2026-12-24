@@ -23,6 +23,12 @@
 
 ## Workflow
 
+- This is a single-maintainer repository. Issues and pull requests are disabled.
+  Push straightforward changes directly to `main`. Use a feature branch for larger
+  changes, experiments, or work that needs review. Share the branch or commit link.
+- For blog drafts, previews, and publication, follow the
+  [publish-swas-io skill](.agents/skills/publish-swas-io/SKILL.md). Only publish an
+  article to `main` when the user asks to publish it.
 - Assume `npm run dev` is already running unless proven otherwise. Check
   http://localhost:4321/ for the local dev site.
 - Do not use the browser tool unless the user explicitly asks for browser verification. In
