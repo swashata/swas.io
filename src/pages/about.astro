@@ -1,4 +1,5 @@
 ---
+import About2011 from '@/content/diary/about-2011.mdx';
 import PageLayout from '@/layouts/PageLayout.astro';
 import { getCollection, render } from 'astro:content';
 
@@ -18,4 +19,55 @@ const { Content, headings } = await render(entry);
   headings={headings}
 >
   <Content />
+  <details id="2011" class="time-capsule">
+    <summary>
+      <span>What did this page say in 2011?</span>
+    </summary>
+    <div data-nosnippet>
+      <p class="font-mono text-sm text-accent">swashata.com/about/ · 3 December 2011</p>
+      <About2011 />
+    </div>
+  </details>
 </PageLayout>
+
+<style>
+  .time-capsule {
+    margin-top: 3rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  summary {
+    padding-block: 1.25rem;
+    cursor: pointer;
+    color: var(--color-muted);
+    font: 0.875rem/1.6 var(--font-mono);
+  }
+
+  summary:hover,
+  summary::marker,
+  details[open] summary {
+    color: var(--color-accent);
+  }
+
+  .time-capsule :global(a.wink) {
+    position: relative;
+    display: inline-block;
+    color: var(--color-accent);
+    font: bold 1.1em var(--font-mono);
+    text-decoration: underline dotted;
+    text-underline-offset: 0.25em;
+  }
+
+  .time-capsule :global(a.wink)::after {
+    content: '';
+    position: absolute;
+    inset: -0.5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .time-capsule :global(a.wink:is(:hover, :focus-visible)) {
+      transform: rotate(90deg);
+      transition: transform 180ms ease;
+    }
+  }
+</style>

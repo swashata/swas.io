@@ -1,0 +1,148 @@
+---
+import DiaryBee from '@/components/content/DiaryBee.astro';
+import poems from '@/content/diary/poems.json';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { slugify } from '@/lib/content';
+
+const entries = poems.map((poem, index) => ({
+  ...poem,
+  id: slugify(poem.title),
+  number: String(index + 1).padStart(2, '0'),
+}));
+---
+
+<BaseLayout
+  title="Bits of Poetry"
+  description="A few pages from my old diary, written between 2008 and 2011."
+  noindex
+>
+  <div class="diary site-container max-w-2xl pt-10 sm:pt-16">
+    <header>
+      <div class="flex items-center justify-between gap-3">
+        <span class="label text-accent">2008 — 2011</span>
+        <DiaryBee />
+      </div>
+      <h1 class="mt-2 text-6xl leading-none sm:text-8xl">Bits of <em>Poetry</em></h1>
+      <div class="intro mt-10">
+        <p>Well, you found it 😅</p>
+        <p>
+          I used to write poems. Mostly late at night, as you can probably tell from the
+          timestamps. I had a diary and a blog called swashata.com where I published some
+          of them. Somewhere along the way, I lost both.
+        </p>
+        <p>
+          In November 2026, with a little help from AI and the Wayback Machine, I got a
+          few of them back.
+        </p>
+        <p>
+          I thought about fixing the grammar and the spelling mistakes. Then I noticed
+          what I’d written at the end of <em>Soul Mate</em> back in 2008.
+        </p>
+        <blockquote class="text-accent italic">
+          “Few things are meant not to be edited”
+        </blockquote>
+        <p>So here they are.</p>
+      </div>
+    </header>
+
+    <nav id="contents" aria-label="Poems" class="mt-12 mb-20">
+      <ol>
+        {
+          entries.map(({ id, number, title, guest }) => (
+            <li class="rule">
+              <a href={`#${id}`} class="flex items-baseline gap-4 py-3">
+                <span class="label text-muted">{number}</span>
+                <span>
+                  {title} {guest && <em class="text-muted">by {guest}</em>}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    {
+      entries.map(
+        ({ id, number, title, guest, date, pullQuote, credit, stanzas, note }) => (
+          <article id={id} aria-labelledby={`${id}-title`} class="rule py-12 sm:py-16">
+            <header class="mb-8">
+              <div class="label flex justify-between gap-4 text-accent">
+                <span>
+                  {number}
+                  {guest && ' · Guest poem'}
+                </span>
+                <span class="text-right">{date}</span>
+              </div>
+              <h2 id={`${id}-title`} class="mt-5 text-4xl text-balance sm:text-5xl">
+                {title}
+              </h2>
+              {guest && <p class="mt-2 italic">by {guest}</p>}
+            </header>
+            {pullQuote && (
+              <blockquote class="mb-6 whitespace-pre-wrap text-muted italic">
+                {pullQuote}
+              </blockquote>
+            )}
+            {credit && <p class="mb-6 italic">{credit}</p>}
+            {stanzas.map((stanza) => (
+              <p class="stanza">
+                {stanza.map((line) => (
+                  <span>{line}</span>
+                ))}
+              </p>
+            ))}
+            {note && <p class="label mt-7 whitespace-pre-line text-muted">{note}</p>}
+            <a
+              class="label mt-8 inline-block py-2 text-accent hover:underline"
+              href="#contents"
+            >
+              ↑ Contents
+            </a>
+          </article>
+        ),
+      )
+    }
+
+    <footer class="rule flex flex-wrap items-baseline justify-between gap-4 pt-8">
+      <p class="text-3xl italic">— Swashata</p>
+      <a href="/about/" class="label text-accent hover:underline">Back to the present →</a
+      >
+    </footer>
+  </div>
+</BaseLayout>
+
+<style>
+  .diary {
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+
+  .label {
+    font: 0.8125rem/1.7 var(--font-mono);
+  }
+
+  .intro > * + *,
+  .stanza + .stanza {
+    margin-top: 1.25em;
+  }
+
+  .stanza span {
+    display: block;
+    padding-left: 1.5em;
+    text-indent: -1.5em;
+    white-space: pre-wrap;
+  }
+
+  #contents {
+    scroll-margin-top: 2rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html) {
+      scroll-behavior: auto;
+    }
+  }
+</style>

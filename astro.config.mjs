@@ -8,7 +8,13 @@ import remarkWritingLinks from './src/lib/remark-writing-links.mjs';
 
 export default defineConfig({
   site: 'https://swas.io',
-  integrations: [mdx(), react(), sitemap()],
+  integrations: [
+    mdx(),
+    react(),
+    sitemap({
+      filter: (url) => !/^\/diary\/?$/.test(new URL(url).pathname),
+    }),
+  ],
   markdown: {
     processor: unified({
       remarkPlugins: [remarkWritingLinks],
